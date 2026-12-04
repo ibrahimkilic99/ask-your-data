@@ -26,3 +26,21 @@
 - Date: use orders.order_purchase_timestamp to assign revenue to a period (day, month, year).
 
 - Note: comparing timestamps instead of dates gives 8.1% instead of 6.8% (about 1,250 orders wrongly counted as late).
+
+## Average Order Value (AOV)
+- Definition: revenue / number of distinct orders.
+- Same rules as Revenue: SUM(order_items.price), excluding 'canceled' and 'unavailable' orders, shipping not included.
+
+## Repeat Purchase Rate
+- Definition: customers with 2 or more valid orders / all customers with at least 1 valid order.
+- Valid order: order_status not in ('canceled', 'unavailable').
+- Always count customers with customers.customer_unique_id, never customer_id.
+- Note: the dataset has no return data.
+
+## Delivery Time
+- Definition: calendar days between order_purchase_timestamp and order_delivered_customer_date.
+- Only orders with order_status = 'delivered' and a non-null order_delivered_customer_date.
+
+## New Customer
+- Definition: a customer (customer_unique_id) is new in the month of their first valid order.
+- Valid order: order_status not in ('canceled', 'unavailable').

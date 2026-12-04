@@ -44,6 +44,8 @@ One order can have several payment rows (e.g. card + voucher).
 ### category_translation
 - product_category_name: Portuguese name
 - product_category_name_english: English name
+- Two categories in products have no English translation: pc_gamer and portateis_cozinha_e_preparadores_de_alimentos.
+- Always use LEFT JOIN with this table, and COALESCE(t.product_category_name_english, p.product_category_name) as the category name, so these products are not dropped.
 
 ### sellers
 - seller_id, seller_city, seller_state
